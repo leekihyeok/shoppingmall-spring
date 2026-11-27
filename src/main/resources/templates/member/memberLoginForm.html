@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .login-box {
+            max-width: 440px;
+            margin: 100px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+        }
+        .login-box h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            background-color: #212529;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        .btn-login:hover { background-color: #343a40; color: #fff; }
+        .join-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .join-link a { color: #212529; font-weight: 600; text-decoration: none; }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <h2>로그인</h2>
+
+    <form th:action="@{/members/login}" method="post">
+        <div class="mb-3">
+            <label class="form-label fw-semibold">이메일</label>
+            <input type="email" class="form-control" name="email" placeholder="이메일을 입력하세요">
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-semibold">비밀번호</label>
+            <input type="password" class="form-control" name="password" placeholder="비밀번호를 입력하세요">
+        </div>
+
+        <div class="alert alert-danger py-2" th:if="${loginErrorMsg}" th:text="${loginErrorMsg}"></div>
+
+        <button type="submit" class="btn btn-login">로그인</button>
+    </form>
+
+    <div class="join-link">
+        아직 계정이 없으신가요? <a th:href="@{/members/new}">회원가입</a>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

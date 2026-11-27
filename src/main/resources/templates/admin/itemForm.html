@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>상품 등록/수정</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .preview-img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+        .img-box { border: 2px dashed #dee2e6; border-radius: 8px; padding: 10px; text-align: center; height: 180px; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container mt-4" style="max-width:900px">
+    <h4 class="fw-bold mb-4" th:text="${itemFormDto.id == null} ? '상품 등록' : '상품 수정'"></h4>
+
+    <!-- 에러 메시지 -->
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <!--
+      enctype="multipart/form-data" : 파일 업로드 시 반드시 설정
+      th:action : 등록(id=null)이면 /admin/item/new, 수정이면 /admin/item/{id}
+    -->
+    <form th:action="${itemFormDto.id == null} ? @{/admin/item/new} : @{/admin/item/{id}(id=${itemFormDto.id})}"
+          th:object="${itemFormDto}"
+          enctype="multipart/form-data"
+          method="post">
+
+        <!-- 이미지 업로드 (최대 5개) -->
+        <div class="card mb-4">
+            <div class="card-header fw-bold">상품 이미지 (첫 번째 이미지가 대표이미지)</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col" th:each="num : ${#numbers.sequence(1,5)}">
+                        <div class="img-box">
+                            <!-- 수정 시 기존 이미지 미리보기 -->
+                            <img th:if="${itemFormDto.itemImgDtoList != null and itemFormDto.itemImgDtoList.size() >= num and !#strings.isEmpty(itemFormDto.itemImgDtoList[__${num-1}__].imgUrl)}"
+                                 th:src="${itemFormDto.itemImgDtoList[__${num-1}__].imgUrl}"
+                                 class="preview-img" alt="이미지 미리보기">
+                            <span th:unless="${itemFormDto.itemImgDtoList != null and itemFormDto.itemImgDtoList.size() >= num and !#strings.isEmpty(itemFormDto.itemImgDtoList[__${num-1}__].imgUrl)}"
+                                  class="text-muted small">이미지 없음</span>
+                        </div>
+                        <!-- 이미지 ID (수정 시 필요) -->
+                        <input type="hidden"
+                               th:if="${itemFormDto.itemImgDtoList != null and itemFormDto.itemImgDtoList.size() >= num}"
+                               th:name="itemImgIds"
+                               th:value="${itemFormDto.itemImgDtoList[__${num-1}__].id}">
+                        <input type="file" name="itemImgFile" accept="image/*" class="form-control mt-2">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 상품 기본 정보 -->
+        <div class="card mb-4">
+            <div class="card-header fw-bold">상품 기본 정보</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">상품명 <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" th:field="*{itemName}" placeholder="상품명을 입력하세요">
+                    <div class="text-danger small" th:if="${#fields.hasErrors('itemName')}" th:errors="*{itemName}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">가격 <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" th:field="*{price}" placeholder="가격을 입력하세요">
+                    <div class="text-danger small" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">재고수량 <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" th:field="*{stockNumber}" placeholder="재고수량을 입력하세요">
+                    <div class="text-danger small" th:if="${#fields.hasErrors('stockNumber')}" th:errors="*{stockNumber}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">판매상태</label>
+                    <select class="form-select" th:field="*{itemSellStatus}">
+                        <option value="SELL">판매중</option>
+                        <option value="SOLD_OUT">품절</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">상품 상세설명 <span class="text-danger">*</span></label>
+                    <textarea class="form-control" th:field="*{itemDetail}" rows="6" placeholder="상품 상세설명을 입력하세요"></textarea>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('itemDetail')}" th:errors="*{itemDetail}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-end">
+            <a th:href="@{/}" class="btn btn-secondary">취소</a>
+            <button type="submit" class="btn btn-dark">
+                <span th:text="${itemFormDto.id == null} ? '등록하기' : '수정하기'"></span>
+            </button>
+        </div>
+    </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
