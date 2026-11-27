@@ -32,8 +32,9 @@
         <div class="col-md-4" th:each="item : ${items}">
             <div class="card item-card h-100" th:onclick="|location.href='@{/item/{id}(id=${item.id})}'|">
                 <!-- 대표 이미지 -->
-                <img th:src="${item.imgUrl}" class="card-img-top item-img"
-                     onerror="this.src='/img/no_image.jpg'" alt="상품이미지">
+                <img th:src="${#strings.isEmpty(item.imgUrl)} ? '/img/no_image.svg' : ${item.imgUrl}"
+                     class="card-img-top item-img"
+                     onerror="this.src='/img/no_image.svg'" alt="상품이미지">
                 <div class="card-body">
                     <h6 class="card-title fw-bold" th:text="${item.itemName}"></h6>
                     <p class="card-text text-muted small" th:text="${item.itemDetail}"></p>

@@ -13,8 +13,9 @@
     <div class="row g-4">
         <!-- 대표 이미지 -->
         <div class="col-md-5">
-            <img th:src="${item.itemImgDtoList != null and !item.itemImgDtoList.isEmpty()} ? ${item.itemImgDtoList[0].imgUrl} : '/img/no_image.jpg'"
-                 class="img-fluid rounded shadow-sm" alt="상품이미지">
+            <img th:src="${item.itemImgDtoList != null and !item.itemImgDtoList.isEmpty() and !#strings.isEmpty(item.itemImgDtoList[0].imgUrl)} ? ${item.itemImgDtoList[0].imgUrl} : '/img/no_image.svg'"
+                 class="img-fluid rounded shadow-sm"
+                 onerror="this.src='/img/no_image.svg'" alt="상품이미지">
         </div>
 
         <!-- 상품 정보 -->
